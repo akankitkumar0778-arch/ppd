@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Results – EmpowerHer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:   #f5f0e8;
+  --cream2:  #ede8df;
+  --teal:    #3abab4;
+  --orange:  #e8522a;
+  --dark:    #1a1a1a;
+  --muted:   #7a7060;
+  --border:  rgba(26,26,26,0.09);
+  --card:    #ffffff;
+  --purple:  #6c63d5;
+  --green:   #22c55e;
+  --amber:   #f59e0b;
+  --red:     #ef4444;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+/* ══════════════════════════
+   TOP NAV
+══════════════════════════ */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 1px 0 rgba(26,26,26,0.04);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.45rem; font-weight: 800;
+  color: var(--teal); text-decoration: none;
+  letter-spacing: -0.3px;
+}
+.nav-logo .heart { font-size: 1.1rem; }
+
+.nav-actions {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.nav-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; cursor: pointer;
+  transition: background 0.18s;
+}
+.nav-icon:hover { background: var(--cream2); }
+
+.nav-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), #2a9490);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; color: #fff; font-weight: 600;
+  cursor: pointer;
+}
+
+/* ══════════════════════════
+   PAGE WRAPPER
+══════════════════════════ */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 48px 56px;
+}
+
+/* 2-column grid rows */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ══════════════════════════
+   TOP RESULTS ROW
+══════════════════════════ */
+.results-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  background: var(--card);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  padding: 36px 40px;
+  box-shadow: 0 4px 24px rgba(26,26,26,0.06);
+  margin-bottom: 20px;
+  animation: fadeUp 0.55s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.results-text { flex: 1; min-width: 0; }
+
+.results-text h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--dark); letter-spacing: -0.4px;
+  margin-bottom: 10px;
+}
+
+.results-text p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 100%;
+}
+
+/* ── GAUGE ── */
+.gauge-wrap {
+  flex-shrink: 0;
+  display: flex; flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.gauge-svg-wrap {
+  position: relative;
+  width: 200px; height: 110px;
+}
+
+#gaugeSvg {
+  width: 200px; height: 110px;
+  overflow: visible;
+}
+
+.gauge-center-text {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.gauge-pct {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--dark); line-height: 1;
+}
+
+.gauge-level {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.gauge-level.low      { background: rgba(34,197,94,0.12);  color: #16a34a; }
+.gauge-level.moderate { background: rgba(245,158,11,0.12); color: #b45309; }
+.gauge-level.high     { background: rgba(239,68,68,0.12);  color: #dc2626; }
+
+/* ══════════════════════════
+   SECTION CARDS
+══════════════════════════ */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 24px rgba(26,26,26,0.05);
+  animation: fadeUp 0.55s ease both;
+}
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.14s; }
+.card:nth-child(4) { animation-delay: 0.20s; }
+.card:nth-child(5) { animation-delay: 0.26s; }
+
+.card h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.15rem; font-weight: 800;
+  color: var(--dark); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ── RISK LIST ── */
+.risk-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.risk-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.95rem; color: #444; line-height: 1.5;
+}
+
+.risk-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 6px;
+}
+.risk-dot.red    { background: var(--red); }
+.risk-dot.amber  { background: var(--amber); }
+.risk-dot.yellow { background: #facc15; }
+.risk-dot.teal   { background: var(--teal); }
+
+/* ── SCORE BAR ── */
+.score-bar-wrap { display: flex; flex-direction: column; gap: 8px; }
+
+.score-bar-row {
+  display: flex; align-items: center; gap: 12px;
+}
+.score-bar-label {
+  font-size: 0.85rem; color: var(--muted); font-weight: 500;
+  min-width: 130px;
+}
+.score-bar-track {
+  flex: 1; height: 8px; border-radius: 999px;
+  background: var(--cream2); overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%; border-radius: 999px;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+.score-bar-val {
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--dark); min-width: 32px; text-align: right;
+}
+
+/* ── SUGGESTIONS ── */
+.suggestions {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+
+.sug-chip {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.sug-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(26,26,26,0.1); }
+
+.sug-chip.teal  { background: rgba(58,186,180,0.1);  border-color: rgba(58,186,180,0.22); color: #1a706c; }
+.sug-chip.amber { background: rgba(245,158,11,0.1);  border-color: rgba(245,158,11,0.22); color: #92400e; }
+.sug-chip.purple{ background: rgba(108,99,213,0.1);  border-color: rgba(108,99,213,0.22); color: #4338ca; }
+.sug-chip.red   { background: rgba(239,68,68,0.08);  border-color: rgba(239,68,68,0.2);   color: #b91c1c; }
+
+/* ── SCORE COMPARE ── */
+.score-compare {
+  display: grid; grid-template-columns: 1fr 1px 1fr;
+  gap: 0; align-items: center;
+}
+.score-divider { background: var(--border); height: 100%; min-height: 48px; }
+
+.score-block { padding: 8px 24px; }
+.score-block-label {
+  font-size: 0.8rem; color: var(--muted); font-weight: 500;
+  margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.score-block-num {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2rem; font-weight: 900; color: var(--dark);
+  display: flex; align-items: flex-end; gap: 6px;
+}
+.score-block-num sup { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+
+.score-delta {
+  font-size: 0.75rem; font-weight: 600;
+  padding: 2px 8px; border-radius: 999px;
+  margin-bottom: 5px;
+}
+.score-delta.down { background: rgba(34,197,94,0.12); color: #16a34a; }
+.score-delta.up   { background: rgba(239,68,68,0.1);  color: #dc2626; }
+
+.score-note {
+  font-size: 0.8rem; color: rgba(122,112,96,0.6);
+  margin-top: 10px; line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── CTA BUTTONS ── */
+.cta-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-top: 4px;
+}
+
+.cta-btn {
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem; font-weight: 600;
+  cursor: pointer; border: none;
+  letter-spacing: 0.1px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.cta-btn:hover  { transform: translateY(-2px); }
+.cta-btn:active { transform: scale(0.97); }
+
+.cta-btn.purple {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(108,99,213,0.3);
+}
+.cta-btn.purple:hover { box-shadow: 0 8px 28px rgba(108,99,213,0.42); }
+
+.cta-btn.teal {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(58,186,180,0.3);
+}
+.cta-btn.teal:hover { box-shadow: 0 8px 28px rgba(58,186,180,0.42); }
+
+/* ── APPOINTMENT + PRICING ROW ── */
+.appt-pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Appointment card */
+.doctor-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--cream); border-radius: 12px;
+  padding: 12px 16px; margin-bottom: 14px;
+}
+.doctor-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #c084fc, #a855f7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.doctor-info { flex: 1; min-width: 0; }
+.doctor-name { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+.doctor-sub  { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
+.doctor-rating { font-size: 0.85rem; font-weight: 600; color: #f59e0b; white-space: nowrap; }
+
+.time-slots {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin-bottom: 14px;
+}
+.time-slot {
+  padding: 10px 6px; border-radius: 10px;
+  text-align: center; font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--dark);
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.time-slot:hover { border-color: var(--teal); color: var(--teal); }
+.time-slot.active {
+  border-color: var(--teal); color: var(--teal);
+  background: rgba(58,186,180,0.08);
+}
+.time-slot.disabled { color: #ccc; border-color: #eee; cursor: default; pointer-events: none; }
+
+.confirm-btn {
+  width: 100%; padding: 14px;
+  border-radius: 12px; border: none;
+  background: var(--purple); color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(108,99,213,0.28);
+}
+.confirm-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(108,99,213,0.38); }
+
+/* Pricing card */
+.pricing-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.start-free-link {
+  font-size: 0.82rem; font-weight: 600; color: var(--teal);
+  text-decoration: none;
+}
+.start-free-link:hover { text-decoration: underline; }
+
+.plans-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.plan {
+  border-radius: 14px; padding: 16px 12px;
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative;
+}
+.plan.pro {
+  background: var(--teal); border-color: var(--teal);
+  color: #fff;
+}
+
+.plan-badge {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--orange); color: #fff;
+  font-size: 0.65rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  white-space: nowrap; letter-spacing: 0.3px;
+}
+
+.plan-name {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  color: var(--muted);
+}
+.plan.pro .plan-name { color: rgba(255,255,255,0.75); }
+
+.plan-price {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--dark); line-height: 1;
+}
+.plan-price span { font-size: 0.75rem; font-weight: 500; }
+.plan.pro .plan-price { color: #fff; }
+
+.plan-features {
+  list-style: none; display: flex; flex-direction: column; gap: 5px;
+  flex: 1;
+}
+.plan-features li {
+  font-size: 0.75rem; color: #555;
+  display: flex; align-items: flex-start; gap: 5px; line-height: 1.4;
+}
+.plan-features li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.plan.pro .plan-features li { color: rgba(255,255,255,0.9); }
+.plan.pro .plan-features li::before { color: rgba(255,255,255,0.8); }
+
+.plan-btn {
+  padding: 9px 10px; border-radius: 9px;
+  font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--dark);
+  text-align: center;
+  transition: all 0.15s;
+}
+.plan-btn:hover { border-color: var(--teal); color: var(--teal); }
+.plan-btn.upgrade {
+  background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4);
+  color: #fff;
+}
+.plan-btn.upgrade:hover { background: rgba(255,255,255,0.3); }
+
+@media (max-width: 900px) {
+  .appt-pricing-grid { grid-template-columns: 1fr; }
+}
+
+/* ── LOADING STATE ── */
+.loading-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 20px;
+}
+.loading-overlay.hidden { display: none; }
+
+.loader-orb {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), #2a9490);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  animation: orbPop 1.5s ease-in-out infinite;
+  box-shadow: 0 0 32px rgba(58,186,180,0.3);
+}
+@keyframes orbPop {
+  0%,100% { transform: scale(1);    box-shadow: 0 0 24px rgba(58,186,180,0.3); }
+  50%     { transform: scale(1.1);  box-shadow: 0 0 48px rgba(58,186,180,0.5); }
+}
+
+.loader-txt {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem; font-weight: 800;
+  color: var(--dark);
+}
+.loader-sub {
+  font-size: 0.82rem; color: var(--muted);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .cards-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .nav { padding: 0 20px; }
+  .page { padding: 20px 16px 48px; }
+  .results-top { flex-direction: column; align-items: center; padding: 24px 20px; }
+  .results-text p { max-width: 100%; }
+  .score-compare { grid-template-columns: 1fr; }
+  .score-divider { height: 1px; min-height: 1px; }
+  .cta-row { grid-template-columns: 1fr; }
+  .card { padding: 22px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader-orb">💙</div>
+  <div class="loader-txt">Analysing your session…</div>
+  <div class="loader-sub">Hera is preparing your personalised results</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    EmpowerHer
+  </a>
+  <div class="nav-actions">
+    <div class="nav-icon">🔍</div>
+    <div class="nav-icon">🔔</div>
+    <div class="nav-avatar">M</div>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- ── TOP: TITLE + GAUGE ── -->
+  <div class="results-top" id="resultsTop">
+    <div class="results-text">
+      <h1>Your Results</h1>
+      <p id="summaryText">It seems you may be feeling emotionally stressed and fatigued. Remember, you're not alone in this — every small step forward matters.</p>
+    </div>
+    <div class="gauge-wrap">
+      <div class="gauge-svg-wrap">
+        <svg id="gaugeSvg" viewBox="0 0 200 110">
+          <!-- track -->
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e5e7eb" stroke-width="16" stroke-linecap="round"/>
+          <!-- colored arc: red → amber → yellow → green -->
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#ef4444"/>
+              <stop offset="40%"  stop-color="#f59e0b"/>
+              <stop offset="70%"  stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <path id="gaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round"
+            stroke-dasharray="0 251" style="transition: stroke-dasharray 1.4s cubic-bezier(0.4,0,0.2,1);"/>
+          <!-- needle -->
+          <line id="gaugeNeedle" x1="100" y1="100" x2="100" y2="28"
+            stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"
+            style="transform-origin:100px 100px; transform:rotate(-90deg); transition:transform 1.4s cubic-bezier(0.4,0,0.2,1);"/>
+          <circle cx="100" cy="100" r="5" fill="#1a1a1a"/>
+        </svg>
+        <div class="gauge-center-text">
+          <div class="gauge-pct" id="gaugePct">0%</div>
+          <div class="gauge-level moderate" id="gaugeLevel">Moderate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ROW 1: RISK + BREAKDOWN side by side ── -->
+  <div class="cards-grid">
+
+  <div class="card" id="riskCard">
+    <h2>Risk Level Indicators</h2>
+    <ul class="risk-list" id="riskList">
+      <li><div class="risk-dot red"></div><span>Frequent low mood throughout the day</span></li>
+      <li><div class="risk-dot amber"></div><span>Poor sleep quality and fatigue</span></li>
+      <li><div class="risk-dot amber"></div><span>Feeling disconnected from baby</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Emotional Breakdown</h2>
+    <div class="score-bar-wrap" id="barWrap">
+      <div class="score-bar-row">
+        <div class="score-bar-label">Anxiety</div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="background:#ef4444;" data-val="68"></div></div>
+        <div class="score-bar-val">68%</div>
+      </div>
+      <div class="score-bar-row">
+        <div class="score-bar-label">Low Mood</div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="background:#f59e0b;" data-val="55"></div></div>
+        <div class="score-bar-val">55%</div>
+      </div>
+      <div class="score-bar-row">
+        <div class="score-bar-label">Fatigue</div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="background:#facc15;" data-val="72"></div></div>
+        <div class="score-bar-val">72%</div>
+      </div>
+      <div class="score-bar-row">
+        <div class="score-bar-label">Social Connection</div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="background:var(--teal);" data-val="40"></div></div>
+        <div class="score-bar-val">40%</div>
+      </div>
+      <div class="score-bar-row">
+        <div class="score-bar-label">Self-Care</div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="background:var(--teal);" data-val="35"></div></div>
+        <div class="score-bar-val">35%</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /cards-grid row 1 -->
+
+  <!-- ── ROW 2: SUGGESTIONS + SCORE side by side ── -->
+  <div class="cards-grid">
+
+  <!-- ── SUGGESTIONS ── -->
+  <div class="card">
+    <h2>💡 Suggestions for You</h2>
+    <div class="suggestions" id="suggestionsWrap">
+      <a href="#" class="sug-chip teal">🧘 Try Relaxation Exercises</a>
+      <a href="communitywebpage.html" class="sug-chip teal">👩‍👩‍👧 Join Support Community</a>
+      <a href="aitalk.html" class="sug-chip purple">💬 Talk to Hera Again</a>
+      <a href="#" class="sug-chip amber">📖 Read Recovery Tips</a>
+      <a href="postpartum_doctors.html" class="sug-chip red">🩺 Talk to a Counselor →</a>
+    </div>
+  </div>
+
+  <!-- ── SCORE COMPARE ── -->
+  <div class="card">
+    <h2>📈 Score Comparison</h2>
+    <div class="score-compare">
+      <div class="score-block">
+        <div class="score-block-label">Today's Score</div>
+        <div class="score-block-num">
+          <span id="todayScore">65</span><sup>%</sup>
+        </div>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-block">
+        <div class="score-block-label">Previous Score (Last Week)</div>
+        <div class="score-block-num" style="gap:10px;">
+          <span id="prevScore">72</span><sup>%</sup>
+          <span class="score-delta down" id="scoreDelta">▼ 7%</span>
+        </div>
+      </div>
+    </div>
+    <p class="score-note">Note: This is not a medical diagnosis. Please consult a healthcare professional for proper care.</p>
+  </div>
+
+  </div><!-- /cards-grid row 2 -->
+
+  <!-- ── ROW 3: BOOK APPOINTMENT + PLANS & PRICING ── -->
+  <div class="appt-pricing-grid">
+
+    <!-- Book an Appointment -->
+    <div class="card">
+      <h2>📅 Book an Appointment</h2>
+      <div class="doctor-row">
+        <div class="doctor-avatar">🧑‍⚕️</div>
+        <div class="doctor-info">
+          <div class="doctor-name">Dr. Priya Sharma</div>
+          <div class="doctor-sub">Perinatal Psychologist · 8 yrs exp</div>
+        </div>
+        <div class="doctor-rating">⭐ 4.9</div>
+      </div>
+      <div class="time-slots">
+        <div class="time-slot active">Tomorrow<br>10:00 AM</div>
+        <div class="time-slot">Tomorrow<br>2:00 PM</div>
+        <div class="time-slot disabled">Today<br>4:00 PM</div>
+        <div class="time-slot">Thu<br>11:00 AM</div>
+        <div class="time-slot">Thu<br>3:00 PM</div>
+        <div class="time-slot">Fri<br>9:00 AM</div>
+      </div>
+      <button class="confirm-btn">📅 Confirm Appointment</button>
+    </div>
+
+    <!-- Plans & Pricing -->
+    <div class="card">
+      <div class="pricing-header">
+        <h2 style="margin-bottom:0;">💳 Plans &amp; Pricing</h2>
+        <a href="aitalk.html" class="start-free-link">Start Free</a>
+      </div>
+      <div class="plans-grid">
+        <!-- Free -->
+        <div class="plan">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">₹0<span> /mo</span></div>
+          <ul class="plan-features">
+            <li>3 AI sessions/month</li>
+            <li>Basic mood tracking</li>
+            <li>Community access</li>
+          </ul>
+          <div class="plan-btn">Current Plan</div>
+        </div>
+        <!-- Pro -->
+        <div class="plan pro">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">₹499<span> /mo</span></div>
+          <ul class="plan-features">
+            <li>Unlimited AI sessions</li>
+            <li>Full history &amp; reports</li>
+            <li>1 counsellor session</li>
+            <li>Priority support</li>
+          </ul>
+          <div class="plan-btn upgrade">Upgrade →</div>
+        </div>
+        <!-- Clinical -->
+        <div class="plan">
+          <div class="plan-name">Clinical</div>
+          <div class="plan-price">₹1499<span> /mo</span></div>
+          <ul class="plan-features">
+            <li>Everything in Pro</li>
+            <li>4 counsellor sessions</li>
+            <li>Family plan (2 users)</li>
+            <li>24/7 crisis line</li>
+          </ul>
+          <div class="plan-btn">Get Clinical</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /appt-pricing-grid row 3 -->
+
+  <!-- ── CTA BUTTONS ── -->
+  <div class="cta-row">
+    <button class="cta-btn purple" onclick="window.location.href='communitywebpage.html'">
+      👩‍👩‍👧 Connect with Other Moms
+    </button>
+    <button class="cta-btn teal" onclick="window.location.href='communitywebpage.html'">
+      📅 Book an Appointment
+    </button>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+/* ════════════════════════════════
+   READ RESULTS DATA
+   — In real use these come from sessionStorage after AI call ends.
+   — Here we use defaults that can be overridden.
+════════════════════════════════ */
+
+const DEFAULT_DATA = {
+  score: 65,
+  prevScore: 72,
+  level: 'Moderate',   // Low | Moderate | High
+  summary: "It seems you may be feeling emotionally stressed and fatigued. Remember, you're not alone in this — every small step forward matters.",
+  risks: [
+    { label: 'Frequent low mood throughout the day',   dot: 'red' },
+    { label: 'Poor sleep quality and fatigue',          dot: 'amber' },
+    { label: 'Feeling disconnected from baby',          dot: 'amber' },
+  ],
+  bars: [
+    { label: 'Anxiety',          val: 68, color: '#ef4444' },
+    { label: 'Low Mood',         val: 55, color: '#f59e0b' },
+    { label: 'Fatigue',          val: 72, color: '#facc15' },
+    { label: 'Social Connection',val: 40, color: '#3abab4' },
+    { label: 'Self-Care',        val: 35, color: '#3abab4' },
+  ]
+};
+
+// Try to read from sessionStorage (set by chat.html at call end)
+function getData() {
+  try {
+    const raw = sessionStorage.getItem('empowerherResults');
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return DEFAULT_DATA;
+}
+
+window.addEventListener('load', () => {
+  // Show loading for 1.8s then reveal
+  setTimeout(() => {
+    document.getElementById('loadingOverlay').classList.add('hidden');
+    const data = getData();
+    renderResults(data);
+  }, 1800);
+});
+
+function renderResults(data) {
+  const score    = data.score    ?? 65;
+  const prevScore= data.prevScore?? 72;
+  const level    = data.level    ?? 'Moderate';
+  const summary  = data.summary  ?? DEFAULT_DATA.summary;
+  const risks    = data.risks    ?? DEFAULT_DATA.risks;
+  const bars     = data.bars     ?? DEFAULT_DATA.bars;
+
+  /* Summary */
+  document.getElementById('summaryText').textContent = summary;
+
+  /* Gauge */
+  animateGauge(score, level);
+
+  /* Score compare */
+  document.getElementById('todayScore').textContent = score;
+  document.getElementById('prevScore').textContent  = prevScore;
+  const diff = prevScore - score;
+  const deltaEl = document.getElementById('scoreDelta');
+  if (diff > 0) {
+    deltaEl.textContent = '▼ ' + diff + '%';
+    deltaEl.className = 'score-delta down';
+  } else if (diff < 0) {
+    deltaEl.textContent = '▲ ' + Math.abs(diff) + '%';
+    deltaEl.className = 'score-delta up';
+  } else {
+    deltaEl.textContent = '— Same';
+    deltaEl.className = 'score-delta down';
+  }
+
+  /* Risk list */
+  const riskList = document.getElementById('riskList');
+  riskList.innerHTML = '';
+  risks.forEach(r => {
+    const li = document.createElement('li');
+    li.innerHTML = `<div class="risk-dot ${r.dot}"></div><span>${r.label}</span>`;
+    riskList.appendChild(li);
+  });
+
+  /* Bars */
+  const barWrap = document.getElementById('barWrap');
+  barWrap.innerHTML = '';
+  bars.forEach(b => {
+    const row = document.createElement('div');
+    row.className = 'score-bar-row';
+    row.innerHTML = `
+      <div class="score-bar-label">${b.label}</div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="background:${b.color};width:0%" data-val="${b.val}"></div></div>
+      <div class="score-bar-val">${b.val}%</div>`;
+    barWrap.appendChild(row);
+  });
+
+  // Animate bars after a tick
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-fill').forEach(el => {
+      el.style.width = el.dataset.val + '%';
+    });
+  }, 200);
+}
+
+/* ── GAUGE ANIMATION ── */
+function animateGauge(pct, level) {
+  // Arc path length ≈ 251 (semicircle r=80)
+  const arcLen = 251;
+  const filled = (pct / 100) * arcLen;
+
+  const fill   = document.getElementById('gaugeFill');
+  const needle = document.getElementById('gaugeNeedle');
+  const pctEl  = document.getElementById('gaugePct');
+  const lvlEl  = document.getElementById('gaugeLevel');
+
+  // Animate after paint
+  setTimeout(() => {
+    fill.style.strokeDasharray = filled + ' ' + (arcLen - filled);
+
+    // Needle: -90deg = 0%, +90deg = 100%
+    const deg = -90 + (pct / 100) * 180;
+    needle.style.transform = `rotate(${deg}deg)`;
+
+    // Count up
+    let n = 0;
+    const iv = setInterval(() => {
+      n = Math.min(n + 2, pct);
+      pctEl.textContent = n + '%';
+      if (n >= pct) clearInterval(iv);
+    }, 18);
+  }, 300);
+
+  // Level badge
+  lvlEl.textContent = level;
+  lvlEl.className = 'gauge-level ' + level.toLowerCase();
+}
+</script>
+</body>
+</html>

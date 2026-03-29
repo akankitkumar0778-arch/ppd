@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQs – EmpowerHer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:   #3abab4;
+      --orange: #e8522a;
+      --cream:  #f5f0e8;
+      --dark:   #1a1a1a;
+      --muted:  #555;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 0 rgba(0,0,0,.06);
+    }
+
+    .logo {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .nav-back {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .9rem; font-weight: 500;
+      color: var(--dark); text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: background .18s;
+    }
+    .nav-back:hover { background: var(--cream); }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 40px 100px;
+    }
+
+    h1 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 44px;
+    }
+
+    /* ── FAQ ENTRIES ── */
+    .faq-entry {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(0,0,0,.09);
+    }
+    .faq-entry:first-of-type { padding-top: 0; }
+
+    .faq-entry h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .faq-entry p {
+      font-size: .97rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    .faq-entry.distress h2 { color: #c0392b; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      text-align: center;
+      padding: 28px 40px;
+      font-size: .85rem;
+    }
+    footer a {
+      color: var(--teal);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+    footer a:hover { text-decoration: underline; }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 780px; margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .logo { font-size: 1.5rem; }
+      .page { padding: 40px 20px 80px; }
+      h1 { font-size: 1.8rem; }
+      .footer-inner { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="logo">EmpowerHer</a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="page">
+    <h1>FAQs</h1>
+
+    <div class="faq-entry">
+      <h2>What is this platform?</h2>
+      <p>This is an AI-powered support platform designed for women experiencing postpartum depression (PPD). It provides a safe space to talk, express emotions, and receive guidance through conversation. Using Hugging Face, the system listens, responds empathetically, and asks meaningful questions to understand your emotional state.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>Is this a human or an AI?</h2>
+      <p>You are interacting with an AI system, not a human. The AI is designed to provide emotional support and guidance, but it does not replace professional medical care or human judgment.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>How does the platform help me?</h2>
+      <p>The platform listens to you, asks structured and caring questions, and analyzes your responses along with facial emotions using face-api.js. It then provides a risk level and suggests helpful next steps such as self-care, community support, or professional help.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>Can I talk using my voice?</h2>
+      <p>Yes, you can speak freely using voice interaction powered by Web Speech API. The AI listens and responds just like a conversation, making it easier to express your feelings.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>Is my data private and safe?</h2>
+      <p>Yes, your conversations are private and secure. We respect your confidentiality and ensure your data is handled responsibly.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>Who is this platform for?</h2>
+      <p>This platform is designed for new mothers or women who may be experiencing emotional changes, stress, or symptoms of postpartum depression.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>What happens after the assessment?</h2>
+      <p>After analyzing your responses, the platform shows your risk level and provides support options, including self-help guidance, access to a supportive community, connection with women who have recovered, and the ability to book appointments with professionals.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>Can I connect with other women?</h2>
+      <p>Yes, we provide a supportive community where you can share experiences, talk to other mothers, and feel less alone during your recovery journey.</p>
+    </div>
+
+    <div class="faq-entry">
+      <h2>Is this a medical diagnosis?</h2>
+      <p>No, this platform does not provide medical diagnosis. It is designed for early support and awareness. For proper diagnosis and treatment, please consult a qualified healthcare professional.</p>
+    </div>
+
+    <div class="faq-entry distress">
+      <h2>What if I feel very distressed or unsafe?</h2>
+      <p>If you feel overwhelmed or have thoughts of harming yourself, please seek immediate help from a trusted person or a medical professional. This platform will guide you toward emergency support resources.</p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 EmpowerHer. All rights reserved.</span>
+      <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

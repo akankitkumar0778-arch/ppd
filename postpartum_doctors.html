@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealMama — Postpartum Mental Health Specialists</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8522a;
+    --rose-light: #fde8e2;
+    --cream: #f5f0e8;
+    --sage: #3abab4;
+    --sage-light: #d6f3f2;
+    --dark: #1a1a1a;
+    --muted: #555555;
+    --white: #FFFFFF;
+    --gold: #e8522a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: #ffffff;
+    padding: 30px 60px 20px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #f0eeea;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(58,186,180,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,82,42,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(58,186,180,0.2);
+    border: 1px solid rgba(58,186,180,0.5);
+    color: #3abab4;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #1a1a1a;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    color: #3abab4;
+    font-style: italic;
+  }
+  .hero p {
+    color: #555555;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 0;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: #555555;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .trust-badges {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f5f0e8;
+    border: 1px solid #e0ddd6;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: #555555;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .badge-icon { font-size: 1rem; }
+
+  /* SECTION */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px 80px;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    margin-top: 0;
+  }
+  .section-tag {
+    display: inline-block;
+    background: #d6f3f2;
+    color: #3abab4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+  .section-header p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* DOCTOR GRID */
+  .doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+
+  .doctor-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(28,28,46,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 0.6s ease both;
+  }
+  .doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(28,28,46,0.12);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .doctor-card:nth-child(1) { animation-delay: 0.05s; }
+  .doctor-card:nth-child(2) { animation-delay: 0.1s; }
+  .doctor-card:nth-child(3) { animation-delay: 0.15s; }
+  .doctor-card:nth-child(4) { animation-delay: 0.2s; }
+  .doctor-card:nth-child(5) { animation-delay: 0.25s; }
+  .doctor-card:nth-child(6) { animation-delay: 0.3s; }
+
+  .card-image-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+  .card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .doctor-card:hover .card-image-wrap img {
+    transform: scale(1.04);
+  }
+  .availability-dot {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4CAF50;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+  }
+  .doctor-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .doctor-creds {
+    font-size: 0.78rem;
+    color: var(--rose);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .doctor-specialty {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .doctor-message {
+    background: var(--cream);
+    border-left: 3px solid #3abab4;
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.84rem;
+    color: var(--dark);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid #F0EEF5;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .stars { color: var(--gold); font-size: 0.75rem; }
+  .reviews { color: var(--muted); font-weight: 400; }
+  .experience {
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--sage-light);
+    color: #3D6B50;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .btn-consult {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    background: #3abab4;
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    letter-spacing: 0.3px;
+  }
+  .btn-consult:hover {
+    background: #e8522a;
+    transform: scale(1.01);
+  }
+  .languages {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .lang-tag {
+    background: var(--sage-light);
+    color: #3D6B50;
+    font-size: 0.73rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  /* FOOTER STRIP */
+  .footer-strip {
+    background: #1a1a1a;
+    text-align: center;
+    padding: 32px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.82rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .footer-strip span { color: #3abab4; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero { padding: 50px 24px 40px; }
+    .hero-stats { gap: 28px; }
+    .section { padding: 50px 20px; }
+    .doctors-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <nav style="padding:16px 40px;background:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 rgba(0,0,0,.06);position:sticky;top:0;z-index:100;">
+    <a href="index.html" style="font-family:Nunito,sans-serif;font-size:1.8rem;font-weight:800;color:#3abab4;text-decoration:none;">EmpowerHer</a>
+    <a href="index.html" style="font-size:.9rem;font-weight:500;color:#1a1a1a;text-decoration:none;padding:7px 14px;border-radius:6px;">← Back to Home</a>
+  </nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>You Deserve Support After <em>Every Birth</em></h1>
+    <p style="max-width: 600px;">Connect with India's leading women psychiatrists and therapists specialising in postpartum depression, anxiety, and perinatal mental health — in Hindi, Tamil, Telugu & more.</p>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-tag">Our Specialists</div>
+    <h2>Meet Your Healing Team</h2>
+    <p>All doctors are licensed, experienced in perinatal mental health, and understand the Indian postpartum journey deeply.</p>
+  </div>
+
+  <div class="doctors-grid">
+
+    <!-- Doctor 1 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=300&fit=crop&crop=face" alt="Dr. Priya Sharma">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Priya Sharma</div>
+        <div class="doctor-creds">MBBS, MD (Psychiatry) — NIMHANS, Bengaluru</div>
+        <div class="doctor-specialty">Perinatal Psychiatry · Postpartum Depression · Anxiety Disorders</div>
+        <div class="languages">
+          <span class="lang-tag">Hindi</span><span class="lang-tag">Kannada</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"New motherhood can feel overwhelming — you don't have to navigate it alone. I'm here to walk with you."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 <span class="reviews">(182 reviews)</span></div>
+          <div class="experience">12 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Priya%20Sharma&creds=MBBS%2C%20MD%20%28Psychiatry%29%20%E2%80%94%20NIMHANS%2C%20Bengaluru&img=https%3A//images.unsplash.com/photo-1559839734-2b71ea197ec2%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 2 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=300&fit=crop&crop=face" alt="Dr. Ananya Krishnan">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Ananya Krishnan</div>
+        <div class="doctor-creds">MBBS, DPM, MD — AIIMS, New Delhi</div>
+        <div class="doctor-specialty">Postpartum Psychosis · Baby Blues · Grief Counselling</div>
+        <div class="languages">
+          <span class="lang-tag">Tamil</span><span class="lang-tag">Telugu</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Recovery after childbirth is real and possible. Your feelings are valid and I'm here to help you heal."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.8 <span class="reviews">(214 reviews)</span></div>
+          <div class="experience">15 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Ananya%20Krishnan&creds=MBBS%2C%20DPM%2C%20MD%20%E2%80%94%20AIIMS%2C%20New%20Delhi&img=https%3A//images.unsplash.com/photo-1594824476967-48c8b964273f%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 3 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=400&h=300&fit=crop&crop=face" alt="Dr. Meera Iyer">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Meera Iyer</div>
+        <div class="doctor-creds">MBBS, M.Phil (Clinical Psychology) — CMC Vellore</div>
+        <div class="doctor-specialty">CBT for PPD · Mother-Infant Bonding · Birth Trauma</div>
+        <div class="languages">
+          <span class="lang-tag">Malayalam</span><span class="lang-tag">Tamil</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"The bond you build with your baby starts with caring for yourself. Let's work on that together."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 5.0 <span class="reviews">(97 reviews)</span></div>
+          <div class="experience">9 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Meera%20Iyer&creds=MBBS%2C%20M.Phil%20%28Clinical%20Psychology%29%20%E2%80%94%20CMC%20Vellore&img=https%3A//images.unsplash.com/photo-1651008376811-b90baee60c1f%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 4 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=400&h=300&fit=crop&crop=face" alt="Dr. Sunita Rao">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Sunita Rao</div>
+        <div class="doctor-creds">MBBS, MD (Psychiatry) — KEM Hospital, Mumbai</div>
+        <div class="doctor-specialty">Hormonal Mood Disorders · PTSD · Sleep Disturbances</div>
+        <div class="languages">
+          <span class="lang-tag">Marathi</span><span class="lang-tag">Hindi</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Postpartum depression is not a sign of weakness — it's a medical condition, and it responds beautifully to treatment."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 <span class="reviews">(156 reviews)</span></div>
+          <div class="experience">18 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Sunita%20Rao&creds=MBBS%2C%20MD%20%28Psychiatry%29%20%E2%80%94%20KEM%20Hospital%2C%20Mumbai&img=https%3A//images.unsplash.com/photo-1614608682850-e0d6ed316d47%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 5 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=300&fit=crop&crop=face" alt="Dr. Deepa Nambiar">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Deepak Nambiar</div>
+        <div class="doctor-creds">PhD (Psychology), RCI Licensed — TISS, Mumbai</div>
+        <div class="doctor-specialty">Mindfulness-Based Therapy · Perinatal Anxiety · Self-Compassion</div>
+        <div class="languages">
+          <span class="lang-tag">Malayalam</span><span class="lang-tag">Hindi</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Becoming a mother reshapes your world. I help you find yourself within that new world — with grace."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.8 <span class="reviews">(121 reviews)</span></div>
+          <div class="experience">11 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Deepa%20Nambiar&creds=PhD%20%28Psychology%29%2C%20RCI%20Licensed%20%E2%80%94%20TISS%2C%20Mumbai&img=https%3A//images.unsplash.com/photo-1622253692010-333f2da6031d%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 6 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&h=300&fit=crop&crop=face" alt="Dr. Kavitha Venkat">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Kavitha Venkat</div>
+        <div class="doctor-creds">MBBS, DNB (Psychiatry) — JIPMER, Puducherry</div>
+        <div class="doctor-specialty">Postpartum OCD · Intrusive Thoughts · Family Therapy</div>
+        <div class="languages">
+          <span class="lang-tag">Telugu</span><span class="lang-tag">Tamil</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Scary thoughts after delivery are more common than you think. You are not a bad mother — I can help you understand why."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 <span class="reviews">(203 reviews)</span></div>
+          <div class="experience">14 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Kavitha%20Venkat&creds=MBBS%2C%20DNB%20%28Psychiatry%29%20%E2%80%94%20JIPMER%2C%20Puducherry&img=https%3A//images.unsplash.com/photo-1527613426441-4da17471b66d%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 7 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=300&fit=crop&crop=face" alt="Dr. Nandita Bose">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Nandit Bose</div>
+        <div class="doctor-creds">MBBS, MD (Psych), FRC Psych — PGIMER, Chandigarh</div>
+        <div class="doctor-specialty">Severe PPD · Medication Management · Crisis Support</div>
+        <div class="languages">
+          <span class="lang-tag">Bengali</span><span class="lang-tag">Hindi</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"You reached out — that takes strength. Now let me take it from here and help you get back to yourself."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 <span class="reviews">(178 reviews)</span></div>
+          <div class="experience">20 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Nandita%20Bose&creds=MBBS%2C%20MD%20%28Psych%29%2C%20FRC%20Psych%20%E2%80%94%20PGIMER%2C%20Chandigarh&img=https%3A//images.unsplash.com/photo-1582750433449-648ed127bb54%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 8 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1637059824899-a441006a6875?w=400&h=300&fit=crop&crop=face" alt="Dr. Rekha Pillai">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Rohit Pillai</div>
+        <div class="doctor-creds">MA, M.Phil (Clinical Psych), RCI — University of Kerala</div>
+        <div class="doctor-specialty">Couples Therapy · Transition to Parenthood · Attachment</div>
+        <div class="languages">
+          <span class="lang-tag">Malayalam</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"The relationship with your partner changes after birth. I help both of you grow into parents together, without losing each other."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.7 <span class="reviews">(88 reviews)</span></div>
+          <div class="experience">8 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Rekha%20Pillai&creds=MA%2C%20M.Phil%20%28Clinical%20Psych%29%2C%20RCI%20%E2%80%94%20University%20of%20Kerala&img=https%3A//images.unsplash.com/photo-1637059824899-a441006a6875%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 9 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&h=300&fit=crop&crop=face" alt="Dr. Shruti Agarwal">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Shruti Agarwal</div>
+        <div class="doctor-creds">MBBS, MD (Psychiatry) — BHU, Varanasi</div>
+        <div class="doctor-specialty">Postpartum Rage · Identity Crisis · Motherhood Adjustment</div>
+        <div class="languages">
+          <span class="lang-tag">Hindi</span><span class="lang-tag">Bhojpuri</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Anger after delivery is real and valid. I help mothers understand it and turn it into a source of strength."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.8 <span class="reviews">(135 reviews)</span></div>
+          <div class="experience">10 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Shruti%20Agarwal&creds=MBBS%2C%20MD%20%28Psychiatry%29%20%E2%80%94%20BHU%2C%20Varanasi&img=https%3A//images.unsplash.com/photo-1559757175-0eb30cd8c063%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 10 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?w=400&h=300&fit=crop&crop=face" alt="Dr. Lalitha Subramaniam">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Lalitha Subramaniam</div>
+        <div class="doctor-creds">MBBS, DPM — Madras Medical College, Chennai</div>
+        <div class="doctor-specialty">Postpartum Insomnia · Exhaustion · Breastfeeding Anxiety</div>
+        <div class="languages">
+          <span class="lang-tag">Tamil</span><span class="lang-tag">Telugu</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Sleep deprivation plus emotional upheaval is a storm — I'll help you find your anchor within it."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 <span class="reviews">(160 reviews)</span></div>
+          <div class="experience">13 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Lalitha%20Subramaniam&creds=MBBS%2C%20DPM%20%E2%80%94%20Madras%20Medical%20College%2C%20Chennai&img=https%3A//images.unsplash.com/photo-1591604021695-0c69b7c05981%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 11 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=300&fit=crop&crop=face" alt="Dr. Pooja Mehta">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Pojat Mehta</div>
+        <div class="doctor-creds">MBBS, MD, DPM — Grant Medical College, Mumbai</div>
+        <div class="doctor-specialty">Bipolar Perinatal · High-Risk Pregnancy · NICU Parent Support</div>
+        <div class="languages">
+          <span class="lang-tag">Gujarati</span><span class="lang-tag">Hindi</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Whether your baby came early, with complications, or just differently than planned — your feelings matter deeply."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 5.0 <span class="reviews">(72 reviews)</span></div>
+          <div class="experience">16 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Pooja%20Mehta&creds=MBBS%2C%20MD%2C%20DPM%20%E2%80%94%20Grant%20Medical%20College%2C%20Mumbai&img=https%3A//images.unsplash.com/photo-1612349317150-e413f6a5b16d%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 12 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1623854767648-e7bb8009f0db?w=400&h=300&fit=crop&crop=face" alt="Dr. Amrita Chatterjee">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Amrita Chatterjee</div>
+        <div class="doctor-creds">PhD, Consultant Clinical Psychologist — NIMHANS</div>
+        <div class="doctor-specialty">ACT Therapy · Acceptance & Mindfulness · New Parent Stress</div>
+        <div class="languages">
+          <span class="lang-tag">Bengali</span><span class="lang-tag">Hindi</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"The pressure to be a 'perfect mother' is crushing. Let's release that and replace it with something real and sustainable."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.8 <span class="reviews">(109 reviews)</span></div>
+          <div class="experience">7 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Amrita%20Chatterjee&creds=PhD%2C%20Consultant%20Clinical%20Psychologist%20%E2%80%94%20NIMHANS&img=https%3A//images.unsplash.com/photo-1623854767648-e7bb8009f0db%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 13 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1643297654416-05795d62e39c?w=400&h=300&fit=crop&crop=face" alt="Dr. Vasudha Reddy">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Vasudha Reddy</div>
+        <div class="doctor-creds">MBBS, MD (Psych) — Osmania Medical College, Hyderabad</div>
+        <div class="doctor-specialty">PPD + Thyroid Issues · Physical-Mental Link · Holistic Wellness</div>
+        <div class="languages">
+          <span class="lang-tag">Telugu</span><span class="lang-tag">Urdu</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Physical recovery and emotional recovery after birth are deeply connected. I treat both, together."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 <span class="reviews">(143 reviews)</span></div>
+          <div class="experience">11 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Vasudha%20Reddy&creds=MBBS%2C%20MD%20%28Psych%29%20%E2%80%94%20Osmania%20Medical%20College%2C%20Hyderabad&img=https%3A//images.unsplash.com/photo-1643297654416-05795d62e39c%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 14 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=400&h=300&fit=crop&crop=face" alt="Dr. Geeta Kulkarni">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Ganesh  Kulkarni</div>
+        <div class="doctor-creds">MBBS, DNB (Psych) — Seth GS Medical College, Mumbai</div>
+        <div class="doctor-specialty">Loss & Grief · Miscarriage · Stillbirth Bereavement</div>
+        <div class="languages">
+          <span class="lang-tag">Marathi</span><span class="lang-tag">Konkani</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Not all postpartum journeys begin with a baby in your arms. Your grief deserves as much care as any other birth."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 5.0 <span class="reviews">(64 reviews)</span></div>
+          <div class="experience">17 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Geeta%20Kulkarni&creds=MBBS%2C%20DNB%20%28Psych%29%20%E2%80%94%20Seth%20GS%20Medical%20College%2C%20Mumbai&img=https%3A//images.unsplash.com/photo-1607990281513-2c110a25bd8c%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+    <!-- Doctor 15 -->
+    <div class="doctor-card">
+      <div class="card-image-wrap">
+        <img src="https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400&h=300&fit=crop&crop=face" alt="Dr. Indira Nair">
+        <div class="availability-dot"><span class="dot"></span> Available Today</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-name">Dr. Indira Nair</div>
+        <div class="doctor-creds">MSW, PhD (Mental Health) — TISS, Mumbai</div>
+        <div class="doctor-specialty">Social Support · Isolation & Loneliness · Community Healing</div>
+        <div class="languages">
+          <span class="lang-tag">Malayalam</span><span class="lang-tag">Hindi</span><span class="lang-tag">English</span>
+        </div>
+        <div class="doctor-message">"Motherhood was never meant to be done alone. I help you rebuild your support system and find your village."</div>
+        <div class="card-meta">
+          <div class="rating"><span class="stars">★★★★★</span> 4.8 <span class="reviews">(191 reviews)</span></div>
+          <div class="experience">14 yrs exp.</div>
+        </div>
+        <a href="book_appointment.html?name=Dr.%20Indira%20Nair&creds=MSW%2C%20PhD%20%28Mental%20Health%29%20%E2%80%94%20TISS%2C%20Mumbai&img=https%3A//images.unsplash.com/photo-1559839914-17aae19cec71%3Fw%3D400%26h%3D300%26fit%3Dcrop%26crop%3Dface"><button class="btn-consult">Book a Free Consultation →</button></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-strip">
+  <span>HealMama</span> — India's trusted postpartum mental health platform &nbsp;·&nbsp; All sessions are confidential &nbsp;·&nbsp; Crisis helpline: <span>iCall 9152987821</span>
+</div>
+
+</body>
+</html>
